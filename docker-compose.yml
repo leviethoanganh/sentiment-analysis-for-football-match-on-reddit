@@ -30,7 +30,9 @@ services:
         echo "✅ Indexing Done!"
 
   backend:
-    build: ./backend
+    build:
+      context: ./backend-python
+      dockerfile: build/Dockerfile
     container_name: football-backend
     ports:
       - '8000:8000'
@@ -40,7 +42,9 @@ services:
       - SOLR_URL=http://solr:8983/solr/football_core/select
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      dockerfile: build/Dockerfile
     container_name: football-frontend
     ports:
       - '5173:5173'
